@@ -9,14 +9,9 @@ oss:自构建
 
 oss:分支
 - What:
-  - 镜像分支为 `main`，补丁分支为 `custom`。
-- Why:
-  - 将上游基线与自维护补丁分开管理。
-- Rules:
-  - 先建立并切入补丁分支，再修改补丁。
-  - 补丁只在 `custom` 上维护，`main` 保留上游基线。
+  - `main` 是唯一的长期分支，承载全部自维护补丁（默认）。
 - must never:
-  - 禁止执行 `main` 工作树中的 ClawGod 代码，以及从 `main` 导出或构建的脚本、产物——复制、改名、换目录或在 `custom` 下调用均不例外。
+  - 禁止执行上游 [0Chencc/clawgod](https://github.com/0Chencc/clawgod) 的 ClawGod 代码，以及从上游导出或构建的脚本、产物——复制、改名、换目录或在 `main` 下调用均不例外。
 
 ClawGod:运行规范
 - Rules:
